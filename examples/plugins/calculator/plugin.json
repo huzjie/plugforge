@@ -1,0 +1,11 @@
+{
+  "name": "calculator",
+  "version": "2.1.0",
+  "description": "Performs arithmetic via tools",
+  "author": "demo",
+  "license": "MIT",
+  "category": "tools",
+  "tags": ["math"],
+  "platforms": ["harness", "generic"],
+  "entrypoint": "calc:run"
+}

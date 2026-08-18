@@ -1,0 +1,11 @@
+{
+  "name": "hello-world",
+  "version": "1.0.0",
+  "description": "A minimal example plugin",
+  "author": "demo",
+  "license": "Apache-2.0",
+  "category": "general",
+  "tags": ["example"],
+  "platforms": ["harness", "generic"],
+  "entrypoint": "hello:greet"
+}

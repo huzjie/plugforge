@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plugforge"
+version = "0.1.0"
+description = "AI Agent plugin registry, security & supply-chain governance platform"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "plugforge contributors" }]
+keywords = [
+    "ai", "agent", "plugin", "registry", "security", "supply-chain",
+    "deepseek-harness", "langchain", "governance", "sbom", "cvss"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+full = [
+    "fastapi>=0.100",
+    "uvicorn[standard]>=0.23",
+    "pyyaml>=6.0",
+    "cryptography>=41.0",
+]
+dev = [
+    "pytest>=7.0",
+    "httpx>=0.24",
+]
+
+[project.scripts]
+plugforge = "plugforge.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/huzjie/plugforge"
+Documentation = "https://github.com/huzjie/plugforge/tree/main/docs"
+Repository = "https://github.com/huzjie/plugforge"
+
+[tool.setuptools.packages.find]
+include = ["plugforge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

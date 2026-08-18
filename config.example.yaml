@@ -1,0 +1,36 @@
+# plugforge configuration (YAML). Copy to config.yaml and edit.
+registry:
+  url: ""                 # remote registry URL (empty = local registry)
+  namespace: "default"
+
+store:
+  path: "~/.plugforge"    # where installed plugins live
+
+security:
+  scan_on_install: true
+  fail_on: "critical"     # none|info|low|medium|high|critical
+  llm:
+    provider: "mock"      # mock | openai | deepseek | qwen | glm
+    model: ""
+    api_key: ""
+
+signature:
+  key_path: "~/.plugforge/keys"
+
+installer:
+  concurrency: 4
+  timeout: 120
+  cache_dir: "~/.plugforge/cache"
+
+policy:
+  allow_unknown_license: true
+  allow_copyleft: false
+  deny_network: false
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+  auth_token: ""
+
+logging:
+  level: "INFO"

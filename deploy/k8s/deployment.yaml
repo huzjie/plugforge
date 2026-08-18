@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plugforge
+  namespace: plugforge
+  labels:
+    app: plugforge
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: plugforge
+  template:
+    metadata:
+      labels:
+        app: plugforge
+    spec:
+      containers:
+        - name: plugforge
+          image: huzjie/plugforge:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: PLUGFORGE_STORE
+              value: /data
+            - name: PLUGFORGE_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: plugforge-secret
+                  key: api-token
+                  optional: true
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: config
+              mountPath: /app/config.yaml
+              subPath: config.yaml
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: plugforge-data
+        - name: config
+          configMap:
+            name: plugforge-config

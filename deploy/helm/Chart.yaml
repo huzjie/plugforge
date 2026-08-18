@@ -1,0 +1,6 @@
+apiVersion: v2
+name: plugforge
+description: AI Agent plugin registry, security & supply-chain governance
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

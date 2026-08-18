@@ -1,0 +1,37 @@
+replicaCount: 2
+
+image:
+  repository: huzjie/plugforge
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  host: plugforge.example.com
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+config:
+  registry:
+    namespace: default
+  security:
+    fail_on: critical
+  policy:
+    deny_network: false
+
+auth:
+  token: ""
+
+persistence:
+  enabled: true
+  size: 10Gi
